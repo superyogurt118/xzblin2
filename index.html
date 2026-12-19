@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151522">
+  <title>XZ OS — симулятор macOS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-apple" viewBox="0 0 64 64">
+        <path fill="currentColor" d="M43.5 33.7c0-6.7 5.5-9.9 5.7-10.1-3.1-4.6-8-5.2-9.7-5.3-4.1-.4-8.1 2.4-10.2 2.4-2.2 0-5.4-2.3-8.9-2.3-4.6 0-8.8 2.7-11.2 6.8-4.8 8.3-1.2 20.5 3.4 27.2 2.3 3.3 5 7 8.5 6.8 3.3-.1 4.6-2.2 8.7-2.2s5.2 2.2 8.7 2.1c3.6-.1 5.9-3.3 8.1-6.7 2.6-3.7 3.6-7.3 3.7-7.5-.1 0-7.2-2.8-7.2-10.2zM37.7 15.4c1.8-2.2 3.1-5.3 2.7-8.4-2.6.1-5.8 1.8-7.7 4-1.7 2-3.2 5.1-2.8 8.1 2.9.2 5.9-1.5 7.8-3.7z"/>
+      </symbol>
+      <symbol id="icon-finder" viewBox="0 0 64 64">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="#2794f2"/>
+        <path d="M10 19h17l5 6h22v25H10z" fill="#fff" opacity=".94"/>
+        <path d="M10 19h17l5 6h22" fill="none" stroke="#d9efff" stroke-width="2"/>
+        <circle cx="24" cy="31" r="2.2" fill="#17689f"/>
+        <circle cx="40" cy="31" r="2.2" fill="#17689f"/>
+        <path d="M23 40c5 5 13 5 18 0" fill="none" stroke="#17689f" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-terminal" viewBox="0 0 64 64">
+        <rect x="4" y="4" width="56" height="56" rx="13" fill="#252a34"/>
+        <path d="M4 17h56" stroke="#454c5c" stroke-width="2"/>
+        <circle cx="13" cy="11" r="2" fill="#ff5f57"/>
+        <circle cx="20" cy="11" r="2" fill="#febc2e"/>
+        <circle cx="27" cy="11" r="2" fill="#28c840"/>
+        <path d="M15 28l7 6-7 6M27 42h14" fill="none" stroke="#7ee787" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-notes" viewBox="0 0 64 64">
+        <rect x="5" y="5" width="54" height="54" rx="13" fill="#ffd60a"/>
+        <path d="M5 18h54" stroke="#e5b900" stroke-width="2"/>
+        <path d="M15 28h34M15 36h34M15 44h23" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 64 64">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="#8e8e93"/>
+        <circle cx="32" cy="32" r="13" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="5 4"/>
+        <circle cx="32" cy="32" r="5" fill="#fff"/>
+      </symbol>
+      <symbol id="icon-launchpad" viewBox="0 0 64 64">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="#f2f2f7"/>
+        <g fill="#7c7c85">
+          <circle cx="20" cy="20" r="4"/><circle cx="32" cy="20" r="4"/><circle cx="44" cy="20" r="4"/>
+          <circle cx="20" cy="32" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="44" cy="32" r="4"/>
+          <circle cx="20" cy="44" r="4"/><circle cx="32" cy="44" r="4"/><circle cx="44" cy="44" r="4"/>
+        </g>
+      </symbol>
+      <symbol id="icon-folder" viewBox="0 0 64 64">
+        <path d="M6 15h19l6 7h27v31H6z" fill="#ffc933"/>
+        <path d="M6 22h52v25H6z" fill="#ffd960"/>
+        <path d="M6 22h52" stroke="#e7a900" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-file" viewBox="0 0 64 64">
+        <path d="M15 5h24l11 11v43H15z" fill="#fff" stroke="#c7c7cc" stroke-width="2"/>
+        <path d="M39 5v12h11" fill="#e5e5ea" stroke="#c7c7cc" stroke-width="2"/>
+        <path d="M23 29h19M23 37h19M23 45h13" stroke="#aeaeb2" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-drive" viewBox="0 0 64 64">
+        <rect x="7" y="14" width="50" height="36" rx="8" fill="#d8d8de" stroke="#a6a6ad" stroke-width="2"/>
+        <path d="M7 36h50" stroke="#b5b5bc" stroke-width="2"/>
+        <circle cx="49" cy="42" r="2.5" fill="#30d158"/>
+        <path d="M15 23h20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 64 64">
+        <path d="M17 18h30l-3 39H20z" fill="#e5e5ea" stroke="#a6a6ad" stroke-width="2"/>
+        <path d="M13 18h38M25 12h14l3 6H22z" fill="none" stroke="#8e8e93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 27v20M37 27v20" stroke="#b5b5bc" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 64 64">
+        <circle cx="27" cy="27" r="15" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M38 38l14 14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-wifi" viewBox="0 0 64 64">
+        <path d="M8 24c14-13 34-13 48 0M16 34c10-9 22-9 32 0M24 44c5-4 11-4 16 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="32" cy="52" r="3" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-battery" viewBox="0 0 64 64">
+        <rect x="7" y="19" width="45" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M55 27v10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <rect x="11" y="23" width="34" height="18" rx="3" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-control" viewBox="0 0 64 64">
+        <rect x="8" y="10" width="48" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="22" cy="19" r="6" fill="currentColor"/>
+        <rect x="8" y="36" width="48" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="42" cy="45" r="6" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 64 64">
+        <rect x="12" y="27" width="40" height="30" rx="8" fill="currentColor"/>
+        <path d="M21 27v-8a11 11 0 0122 0v8" fill="none" stroke="currentColor" stroke-width="5"/>
+        <circle cx="32" cy="41" r="4" fill="#fff"/>
+      </symbol>
+      <symbol id="icon-power" viewBox="0 0 64 64">
+        <path d="M32 7v23M18 15a22 22 0 1028 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M13 51l5-5M46 18l5-5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 64 64">
+        <path d="M47 39A22 22 0 0125 10a22 22 0 1022 29z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="boot-screen" class="boot-screen">
+    <svg class="boot-logo" aria-hidden="true"><use href="#icon-apple"></use></svg>
+    <div class="boot-progress"><span></span></div>
+  </div>
+
+  <section id="lock-screen" class="lock-screen hidden" aria-label="Экран блокировки">
+    <div class="lock-time" id="lock-time"></div>
+    <div class="lock-date" id="lock-date"></div>
+    <button id="unlock-button" class="unlock-button" aria-label="Разблокировать">
+      <span class="avatar avatar-large">XD</span>
+      <span>xz</span>
+      <span class="unlock-hint">Нажмите, чтобы разблокировать</span>
+      <svg class="lock-icon"><use href="#icon-lock"></use></svg>
+    </button>
+  </section>
+
+  <section id="shutdown-screen" class="shutdown-screen hidden" aria-label="Выключено">
+    <button id="power-button" class="power-button" aria-label="Включить">
+      <svg><use href="#icon-power"></use></svg>
+    </button>
+  </section>
+
+  <main id="desktop" class="desktop">
+    <div class="wallpaper-orb orb-one"></div>
+    <div class="wallpaper-orb orb-two"></div>
+    <div class="wallpaper-orb orb-three"></div>
+
+    <header class="menu-bar">
+      <nav class="menu-bar-left" aria-label="Строка меню">
+        <button id="apple-menu-button" class="menu-item apple-menu-item" aria-label="Меню Apple">
+          <svg><use href="#icon-apple"></use></svg>
+        </button>
+        <button id="active-app-button" class="menu-item app-menu-title">Finder</button>
+        <button class="menu-item static-menu" data-menu="file">Файл</button>
+        <button class="menu-item static-menu" data-menu="edit">Правка</button>
+        <button class="menu-item static-menu" data-menu="view">Вид</button>
+        <button class="menu-item static-menu" data-menu="window">Окно</button>
+        <button class="menu-item static-menu help-menu" data-menu="help">Справка</button>
+      </nav>
+      <div class="menu-bar-right">
+        <button id="control-center-button" class="menu-item status-button" aria-label="Пункт управления">
+          <svg><use href="#icon-control"></use></svg>
+        </button>
+        <button id="wifi-button" class="menu-item status-button" aria-label="Wi-Fi">
+          <svg><use href="#icon-wifi"></use></svg>
+        </button>
+        <button id="battery-button" class="menu-item status-button battery-button" aria-label="Аккумулятор">
+          <svg><use href="#icon-battery"></use></svg><span>100%</span>
+        </button>
+        <button id="spotlight-button" class="menu-item status-button" aria-label="Spotlight">
+          <svg><use href="#icon-search"></use></svg>
+        </button>
+        <button id="clock-button" class="menu-item clock-button"><span id="clock"></span></button>
+        <button id="user-button" class="avatar" aria-label="Пользователь">XD</button>
+      </div>
+    </header>
+
+    <section id="desktop-icons" class="desktop-icons" aria-label="Элементы рабочего стола">
+      <button class="desktop-icon" data-open="finder" data-folder="Macintosh HD">
+        <svg><use href="#icon-drive"></use></svg><span>Macintosh HD</span>
+      </button>
+      <button class="desktop-icon" data-open="finder" data-folder="Projects">
+        <svg><use href="#icon-folder"></use></svg><span>Projects</span>
+      </button>
+    </section>
+
+    <section id="windows-layer" class="windows-layer" aria-label="Окна"></section>
+
+    <div id="dropdown-menu" class="dropdown-menu hidden" role="menu"></div>
+
+    <aside id="control-center" class="control-center hidden" aria-label="Пункт управления">
+      <div class="control-card control-main">
+        <button id="theme-toggle" class="control-row">
+          <span class="control-icon"><svg><use href="#icon-moon"></use></svg></span>
+          <span><strong>Тёмная тема</strong><small>Оформление рабочего стола</small></span>
+          <span id="theme-switch" class="toggle-switch"></span>
+        </button>
+        <label class="slider-row">Яркость<input id="brightness-slider" type="range" min="35" max="100" value="100"></label>
+        <label class="slider-row">Звук<input id="volume-slider" type="range" min="0" max="100" value="65"></label>
+      </div>
+      <div class="control-card">
+        <strong>Обои</strong>
+        <div class="wallpaper-options">
+          <button class="wallpaper-option wallpaper-one active" data-wallpaper="one" aria-label="Обои закат"></button>
+          <button class="wallpaper-option wallpaper-two" data-wallpaper="two" aria-label="Обои океан"></button>
+          <button class="wallpaper-option wallpaper-three" data-wallpaper="three" aria-label="Обои гранит"></button>
+          <button class="wallpaper-option wallpaper-four" data-wallpaper="four" aria-label="Обои лес"></button>
+        </div>
+      </div>
+    </aside>
+
+    <section id="launchpad" class="launchpad hidden" aria-label="Launchpad">
+      <div class="launchpad-search">
+        <svg><use href="#icon-search"></use></svg>
+        <input id="launchpad-search-input" type="search" placeholder="Поиск" autocomplete="off">
+      </div>
+      <div id="launchpad-grid" class="launchpad-grid"></div>
+      <p class="launchpad-hint">Escape — закрыть</p>
+    </section>
+
+    <div id="spotlight" class="spotlight hidden" role="dialog" aria-label="Spotlight">
+      <div class="spotlight-input-row">
+        <svg><use href="#icon-search"></use></svg>
+        <input id="spotlight-input" type="search" placeholder="Spotlight" autocomplete="off">
+      </div>
+      <div id="spotlight-results" class="spotlight-results"></div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <footer id="dock" class="dock" aria-label="Dock"></footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
